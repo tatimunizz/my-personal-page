@@ -6,8 +6,9 @@ export const StyledSideBar = styled.aside`
   display: flex;
   flex-direction: column;
   gap: 24px;
-  flex: 0 0 32vw;
-  width: 32vw;
+  // flex: 0 0 32vw;
+  // width: 32vw;
+  flex: 0 0 clamp(260px, 23vw, 380px);
   min-width: 0;
 
   * { min-width: 0; }
