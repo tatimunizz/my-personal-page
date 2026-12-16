@@ -18,6 +18,14 @@ export function useAudioPlayer({ tracks, currentTrack, onTrackChange }: UseAudio
   const [duration, setDuration] = useState(0);
   const [volume, setVolume] = useState(0.7);
 
+  // true when the next loaded track should start on its own
+  const autoPlayRef = useRef(false);
+
+  const playNext = useCallback((track: Track) => {
+    autoPlayRef.current = true;
+    onTrackChange(track);
+  }, [onTrackChange]);
+
   // Reset duration when track changes
   useEffect(() => {
     setDuration(0);
@@ -34,6 +42,9 @@ export function useAudioPlayer({ tracks, currentTrack, onTrackChange }: UseAudio
     audio.load();
     audio.currentTime = 0;
     setCurrentProgress(0);
+    if (autoPlayRef.current) {
+      audio.play().catch((e) => console.error(e));
+    }
   }, [currentTrack]);
 
   // Set up event listeners
@@ -53,11 +64,8 @@ export function useAudioPlayer({ tracks, currentTrack, onTrackChange }: UseAudio
       const currentIndex = tracks.findIndex((t) => t.title === currentTrack.title);
       const nextIndex = (currentIndex + 1) % tracks.length;
       const nextTrack = tracks[nextIndex];
-      if (nextTrack) {
-        onTrackChange(nextTrack);
-        // Auto-play next track
-        setTimeout(() => audioRef.current?.play().catch((e) => console.error(e)), 100);
-      }
+      if (nextTrack === currentTrack) audio.play().catch((e) => console.error(e));
+      else playNext(nextTrack);
     };
 
     audio.addEventListener('play', handlePlay);
@@ -75,7 +83,7 @@ export function useAudioPlayer({ tracks, currentTrack, onTrackChange }: UseAudio
       audio.removeEventListener('volumechange', handleVolumeChange);
       audio.removeEventListener('ended', handleEnded);
     };
-  }, [currentTrack, tracks, onTrackChange]);
+  }, [currentTrack, tracks, playNext]);
 
   const togglePlayPause = useCallback(() => {
     const audio = audioRef.current;
@@ -121,5 +129,6 @@ export function useAudioPlayer({ tracks, currentTrack, onTrackChange }: UseAudio
     handleSeek,
     handleVolumeChange,
     toggleMute,
+    playNext,
   };
 }

@@ -6,6 +6,7 @@ export const LayoutContainer = styled.div`
   min-height: 100vh;
 
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
 `;
 
@@ -18,6 +19,11 @@ export const MainContent = styled.main`
   position: relative;
 
   overflow-y: auto;
+
+  /* let columns grow with their content so the bottom padding is kept */
+  @media (min-width: 745px) {
+    align-items: flex-start;
+  }
 
   @media (max-width: ${props => props.theme.breakpoints.mobile}) {
     padding: ${props => props.theme.global.xpadding};

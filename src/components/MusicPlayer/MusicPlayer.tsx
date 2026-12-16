@@ -28,7 +28,7 @@ export function MusicPlayer() {
 
   const {tracks, loading, error: playlistError} = usePlaylist('131375');
   const [currentTrack, setCurrentTrack] = useState(tracks[0] || null);
-  const {audioRef, isPlaying, currentProgress, duration, volume, togglePlayPause, handleSeek, handleVolumeChange, toggleMute} = useAudioPlayer({tracks, currentTrack, onTrackChange: setCurrentTrack});
+  const {audioRef, isPlaying, currentProgress, duration, volume, togglePlayPause, handleSeek, handleVolumeChange, toggleMute, playNext} = useAudioPlayer({tracks, currentTrack, onTrackChange: setCurrentTrack});
 
   useEffect(() => {
   if (tracks.length > 0 && !currentTrack) {
@@ -38,11 +38,7 @@ export function MusicPlayer() {
 
   const handleTrackClick = (track: Track) => {
     if (currentTrack?.title === track.title) return;
-    setCurrentTrack(track);
-
-    setTimeout(() => {
-      audioRef.current?.play().catch((e) => console.error(e));
-    }, 50);
+    playNext(track);
   };
 
   if (playlistError) {

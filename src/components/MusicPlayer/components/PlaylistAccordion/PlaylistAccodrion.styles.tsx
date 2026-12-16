@@ -1,9 +1,5 @@
 import styled from "styled-components";
 
-export const Playlist = styled.div<{$isOpen: boolean}>`
-  display: ${props => props.$isOpen ? 'flex' : 'none'};
-`
-
 export const TrackList = styled.ul`
   width: 100%;
   list-style: none;

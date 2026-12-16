@@ -23,3 +23,20 @@ export const CanvasTools = styled.div`
   justify-content: space-between;
   gap: 10px;
 `
+
+export const CanvasArea = styled.div`
+  position: relative;
+  line-height: 0;
+`
+
+export const Swatch = styled.span`
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #fff;
+  outline: 1px solid #000;
+  opacity: 0;
+  pointer-events: none;
+`

@@ -48,7 +48,7 @@ export default function MainLayout() {
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.15 } }}
                   transition={{ type: "spring", duration: 0.45, bounce: 0.25 }}
-                  style={{ width: "100%", height: "100%", transformOrigin: origin }}
+                  style={{ width: "100%", transformOrigin: origin }}
                 >
                   {outlet}
                 </motion.div>

@@ -1,5 +1,5 @@
 import { Window } from "@components/common/Window/Window";
-import { Canvas, CanvasTools, StyledPaintCanvas } from "./PaintCanvas.styles";
+import { Canvas, CanvasArea, Swatch, CanvasTools, StyledPaintCanvas } from "./PaintCanvas.styles";
 import { useTheme } from "@/providers/ThemeProvider";
 import { useRef, useState } from "react";
 import { useCanvasSetup } from "./hooks/useCanvasSetup";
@@ -23,6 +23,20 @@ export function PaintCanvas({gridSize = 24}: PaintCanvasProps) {
   const { isBucketMode, setIsBucketMode, handleMouseDown, handleMouseMove, handleMouseUp, handleTouchStart, handleTouchMove, handleTouchEnd } = useDrawing(canvasRef, selectedColor);
   const { saveCanvas } = useSaveCanvas(canvasRef);
 
+  const swatchRef = useRef<HTMLSpanElement>(null);
+  const moveSwatch = (e: React.PointerEvent<HTMLDivElement>) => {
+    const swatch = swatchRef.current;
+    if (!swatch) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    // on touch screens, show the square above the finger
+    const [dx, dy] = e.pointerType === 'touch' ? [-9, -48] : [10, 10];
+    swatch.style.transform = `translate(${e.clientX - rect.left + dx}px, ${e.clientY - rect.top + dy}px)`;
+    swatch.style.opacity = '1';
+  };
+  const hideSwatch = () => {
+    if (swatchRef.current) swatchRef.current.style.opacity = '0';
+  };
+
   const clearCanvas = () => {
     const canvas = canvasRef.current;
     if(!canvas) return;
@@ -36,6 +50,13 @@ export function PaintCanvas({gridSize = 24}: PaintCanvasProps) {
   return (
     <Window title="paint.exe">
       <StyledPaintCanvas>
+        <CanvasArea
+          onPointerMove={moveSwatch}
+          onPointerDown={moveSwatch}
+          onPointerLeave={hideSwatch}
+          onPointerCancel={hideSwatch}
+          onPointerUp={(e) => e.pointerType === 'touch' && hideSwatch()}
+        >
         <Canvas
           ref={canvasRef}
           onMouseDown={handleMouseDown}
@@ -46,6 +67,8 @@ export function PaintCanvas({gridSize = 24}: PaintCanvasProps) {
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
         />
+        <Swatch ref={swatchRef} style={{ background: selectedColor }} />
+        </CanvasArea>
         <CanvasTools>
           <ColorPalette size={4} pointer={true} colors={colors.slice(0, 4)} onSelectColor={setSelectedColor}/>
           <Toolbar 
