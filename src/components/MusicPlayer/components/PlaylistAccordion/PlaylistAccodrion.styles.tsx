@@ -13,6 +13,9 @@ export const TrackItem = styled.li<{ $isActive: boolean }>`
   background-color: ${(props) =>
     props.$isActive ? props.theme.colors.medium : props.theme.colors.light};
   cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   &:hover {
     background-color: ${(props) => props.theme.colors.secondaryLight};
   }

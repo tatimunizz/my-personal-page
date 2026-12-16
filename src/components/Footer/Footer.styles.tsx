@@ -10,7 +10,8 @@ export const StyledFooter = styled.footer`
   padding: ${props => props.theme.global.padding};
 
   @media (max-width: ${props => props.theme.breakpoints.mobile}) {
-    padding: ${props => props.theme.global.xpadding};
+    padding: 8px 16px;
+    br:first-of-type { display: none; }
   }
 
    @media (min-width: 1700px) {
@@ -22,6 +23,10 @@ export const FooterNote = styled.div`
   display: flex;
   gap: 10px;
   flex-direction: column;
+
+  @media (max-width: ${props => props.theme.breakpoints.mobile}) {
+    gap: 2px;
+  }
 
   span {
     font-size: ${props => props.theme.typography.fontSize.medium};

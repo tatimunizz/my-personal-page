@@ -3,7 +3,7 @@ import { motion } from "motion/react";
 import { PageWrapper } from "@components/PageWrapper/PageWrapper";
 import { Window } from "@components/common/Window/Window";
 import { photos } from "./photos";
-import { Grid, Status, Thumb, Title, Viewer } from "./Images.styles";
+import { Grid, Status, Thumb, Title, Viewer, Protected } from "./Images.styles";
 
 export default function Images() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -18,11 +18,12 @@ export default function Images() {
 
   return (
     <PageWrapper>
+      <Protected onContextMenu={(e) => e.preventDefault()} onDragStart={(e) => e.preventDefault()}>
       <Window title="C:\my pictures\film">
         <Title>Film Photography by Tati Muniz</Title>
         <Grid>
           {photos.map((p, i) => (
-            <li key={p.src}>
+            <li key={p.src} title={p.name}>
               <Thumb
                 onClick={() => open(i)}
                 initial={{ opacity: 0, filter: "sepia(1) brightness(2)" }}
@@ -31,7 +32,7 @@ export default function Images() {
                 whileHover={{ y: -6, rotate: i % 2 ? 2 : -2 }}
                 whileTap={{ scale: 0.96 }}
               >
-                <img src={p.src} alt={p.name} loading="lazy" />
+                <img src={p.src} alt={p.name} loading="lazy" draggable={false} />
                 <span>{p.name}.jpg</span>
               </Thumb>
             </li>
@@ -59,6 +60,7 @@ export default function Images() {
           initial={{ opacity: 0, filter: "blur(8px) sepia(1)" }}
           animate={{ opacity: 1, filter: "blur(0px) sepia(0)" }}
           transition={{ duration: 0.5 }}
+          draggable={false}
           drag="x"
           dragConstraints={{ left: 0, right: 0 }}
           onDragEnd={(_, info) => {
@@ -77,6 +79,7 @@ export default function Images() {
           <button onClick={() => step(1)}>next &gt;</button>
         </footer>
       </Viewer>
+      </Protected>
     </PageWrapper>
   );
 }

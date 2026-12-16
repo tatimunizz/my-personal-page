@@ -36,11 +36,11 @@ export default function MainLayout() {
       </AnimatePresence>
       {!booting && (
         <LayoutContainer>
-          <motion.div initial={{ y: "-100%" }} animate={{ y: 0 }} transition={{ duration: 0.4 }}>
+          <motion.div initial={{ y: "-100%" }} animate={{ y: 0 }} transition={{ duration: 0.4 }} style={{ position: "relative", zIndex: 20 }}>
             <Header />
           </motion.div>
           <MainContent>
-            <div ref={frameRef} style={{ width: "100%" }}>
+            <div ref={frameRef} style={{ width: "100%", minWidth: 0 }}>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={location.pathname}

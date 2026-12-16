@@ -10,8 +10,9 @@ export const StyledHeader = styled.header`
   gap: 24px;
 
   @media (max-width: ${(props) => props.theme.breakpoints.mobile}) {
-    flex-direction: column;
-    padding: ${(props) => props.theme.global.xpadding};
+    position: relative;
+    padding: 10px 16px;
+    gap: 12px;
   }
 
   @media (min-width: 1700px) {
@@ -25,7 +26,6 @@ export const HeaderTitle = styled(Link)`
   color: ${(props) => props.theme.colors.light};
   gap: 10px;
   flex-direction: column;
-  align-self: flex-start;
 
   span {
     font-size: ${(props) => props.theme.typography.fontSize.large};
@@ -46,7 +46,42 @@ export const HeaderTitle = styled(Link)`
   }
 `;
 
-export const NavBar = styled.nav`
+export const StartButton = styled.button`
+  display: none;
+  padding: 8px 14px;
+  background: ${(props) => props.theme.colors.light};
+  color: ${(props) => props.theme.colors.dark};
+  border: 3px solid;
+  border-color: #fff #555 #555 #fff;
+  &[aria-expanded="true"] { border-color: #555 #fff #fff #555; }
+
+  @media (max-width: ${(props) => props.theme.breakpoints.mobile}) {
+    display: flex;
+  }
+`;
+
+export const NavBar = styled.nav<{ $open: boolean }>`
+  @media (max-width: ${(props) => props.theme.breakpoints.mobile}) {
+    display: ${(props) => (props.$open ? "block" : "none")};
+    position: absolute;
+    top: 100%;
+    right: 16px;
+    min-width: 190px;
+    padding: 8px;
+    background: ${(props) => props.theme.colors.dark};
+    color: ${(props) => props.theme.colors.light};
+    border: 2px solid ${(props) => props.theme.colors.light};
+    animation: menu-open 0.25s steps(5);
+
+    ul { flex-direction: column; gap: 4px; }
+    a { flex-direction: row; gap: 12px; padding: 8px; }
+  }
+
+  @keyframes menu-open {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0); }
+  }
+
   ul {
     list-style: none;
     display: flex;

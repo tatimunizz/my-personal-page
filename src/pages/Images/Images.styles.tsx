@@ -8,12 +8,15 @@ export const Title = styled.h1`
 
 export const Grid = styled.ul`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(auto-fill, 132px);
+  justify-content: center;
+  gap: 16px 12px;
+  padding: 0;
+  list-style: none;
 `;
 
 export const Thumb = styled(motion.button)`
-  width: 100%;
+  width: 132px;
   flex-direction: column;
   gap: 6px;
   padding: 8px 8px 6px;
@@ -24,6 +27,12 @@ export const Thumb = styled(motion.button)`
   box-shadow: 4px 4px 0 ${({ theme }) => theme.colors.dark};
 
   img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+  span {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
   &:focus-visible { outline: 3px dashed ${({ theme }) => theme.colors.secondaryDark}; }
 `;
 
@@ -77,4 +86,13 @@ export const Viewer = styled.dialog`
     padding: 12px;
   }
   dt { font-weight: bold; }
+`;
+
+export const Protected = styled.div`
+  width: 100%;
+  img {
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
 `;

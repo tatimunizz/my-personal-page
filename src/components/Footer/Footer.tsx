@@ -8,7 +8,7 @@ export function Footer() {
         <p>tati.muniz0@gmail.com</p>
       </FooterNote>
       <FooterCredit>
-        Tatiana Muniz Rodriguez.<br/>
+        Tatiana Muniz Rodriguez.{" "}<br/>
         All rights reserved.<br/>
         © 2026.
       </FooterCredit>

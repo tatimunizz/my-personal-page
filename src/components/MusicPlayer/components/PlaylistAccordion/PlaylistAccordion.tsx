@@ -39,6 +39,7 @@ export function PlaylistAccordion({
                   transition={{ delay: Math.min(index * 0.05, 0.5) }}
                 >
                   <TrackItem
+                    title={track.title}
                     $isActive={currentTrack?.title === track.title}
                     onClick={() => onTrackClick(track)}
                   >

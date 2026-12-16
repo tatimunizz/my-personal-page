@@ -6,10 +6,15 @@ export const StyledSideBar = styled.aside`
   display: flex;
   flex-direction: column;
   gap: 24px;
+  flex: 0 0 32vw;
   width: 32vw;
+  min-width: 0;
+
+  * { min-width: 0; }
 
   @media (max-width: ${(props) => props.theme.breakpoints.mobile}) {
     order: -1;
+    flex: none;
     width: 100%;
   }
 `
