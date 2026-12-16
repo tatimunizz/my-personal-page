@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
-    "protect": "node scripts/protect-photos.mjs"
+    "protect": "node scripts/protect-photos.mjs",
+    "deploy:github": "vite build && node -e \"require('fs').copyFileSync('dist/index.html','dist/404.html')\" && gh-pages -d dist -b main --nojekyll -r https://github.com/tatimunizz/tatimunizz.github.io.git"
   },
   "dependencies": {
     "@fontsource/ubuntu-mono": "^5.2.8",
@@ -36,6 +37,7 @@
     "eslint": "^10.3.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.2",
+    "gh-pages": "^6.3.0",
     "globals": "^17.6.0",
     "sharp": "^0.35.6",
     "tsx": "^4.22.4",
