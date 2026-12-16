@@ -25,6 +25,18 @@ const GlobalStyles = createGlobalStyle`
     }
   }
 
+  /* colors fade when the palette changes; :where lets components override */
+  :where(*) {
+    transition: background-color 0.4s, color 0.4s, border-color 0.4s, box-shadow 0.4s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+
   a {
     color: ${props => props.theme.colors.light};
     text-decoration: none;

@@ -1,55 +1,64 @@
 import { Header } from "@components/Header/Header";
-import { Outlet, useLocation } from "react-router-dom";
+import { useLocation, useOutlet } from "react-router-dom";
 import { Footer } from "@components/Footer/Footer";
 import { SideBar } from "@components/SideBar/SideBar";
+import { BootScreen } from "@components/BootScreen";
 import { LayoutContainer, MainContent } from "./MainLayout.styles";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useClickPosition } from "@contexts/ClickPositionContext";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 export default function MainLayout() {
   const location = useLocation();
+  // useOutlet keeps the old page on screen while it animates out
+  const outlet = useOutlet();
   const { position } = useClickPosition();
-  const motionRef = useRef<HTMLDivElement>(null);
-  const [origin, setOrigin] = useState("50% 50%");
-  const [isAnimating, setIsAnimating] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
+  const [origin, setOrigin] = useState("50% 0px");
+  const [booting, setBooting] = useState(() => !sessionStorage.getItem("booted"));
 
-  useEffect(() => {
-    if (position && motionRef.current) {
-      const rect = motionRef.current.getBoundingClientRect();
-      const x = position.x;
-      const y = -20;
-      setOrigin(`${x}px ${y}px`);
-    } else {
-      setOrigin("50% 50%");
+  const finishBoot = useCallback(() => {
+    sessionStorage.setItem("booted", "1");
+    setBooting(false);
+  }, []);
+
+  useLayoutEffect(() => {
+    const frame = frameRef.current;
+    if (position && frame) {
+      setOrigin(`${position.x - frame.getBoundingClientRect().left}px 0px`);
     }
-  }, [position, location.pathname]);
+  }, [position]);
 
   return (
-    <LayoutContainer>
-      <Header />
-      <MainContent>
-        <AnimatePresence mode="wait">
-          <motion.div
-            ref={motionRef}
-            key={location.pathname}
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.3, ease: "easeOut" }}
-            style={{
-              width: "100%",
-              height: "100%",
-              transformOrigin: origin,
-            }}
-            onAnimationStart={() => setIsAnimating(true)}
-            onAnimationComplete={() => setIsAnimating(false)}
-          >
-            <Outlet />
+    <MotionConfig reducedMotion="user">
+      <AnimatePresence>
+        {booting && <BootScreen onDone={finishBoot} />}
+      </AnimatePresence>
+      {!booting && (
+        <LayoutContainer>
+          <motion.div initial={{ y: "-100%" }} animate={{ y: 0 }} transition={{ duration: 0.4 }}>
+            <Header />
           </motion.div>
-        </AnimatePresence>
-        <SideBar />
-      </MainContent>
-      <Footer />
-    </LayoutContainer>
+          <MainContent>
+            <div ref={frameRef} style={{ width: "100%" }}>
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={location.pathname}
+                  initial={{ opacity: 0, scale: 0.15 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.15 } }}
+                  transition={{ type: "spring", duration: 0.45, bounce: 0.25 }}
+                  style={{ width: "100%", height: "100%", transformOrigin: origin }}
+                >
+                  {outlet}
+                </motion.div>
+              </AnimatePresence>
+            </div>
+            <SideBar />
+          </MainContent>
+          <Footer />
+        </LayoutContainer>
+      )}
+    </MotionConfig>
   );
 }

@@ -74,6 +74,14 @@ export const NavLinkStyled = styled(NavLink)`
     color: ${(props) => props.theme.colors.secondaryDark};
   }
 
+  &:hover svg {
+    animation: hop 0.4s steps(4);
+  }
+
+  @keyframes hop {
+    50% { transform: translateY(-6px); }
+  }
+
   &:active {
     transform: scale(0.95);
   }

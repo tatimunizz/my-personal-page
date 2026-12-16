@@ -2,6 +2,7 @@ import { PageWrapper } from "@components/PageWrapper/PageWrapper";
 import { NavBar } from "./NavBar";
 import { TopBar, StyledAboutMe, TextArea, Section } from "./AboutMe.styles";
 import { useState } from "react";
+import { motion } from "motion/react";
 
 const sections = [
   {
@@ -284,7 +285,11 @@ export default function AboutMe() {
         <TopBar>
           <NavBar activeId={activeId} onSelect={setActiveId} />
         </TopBar>
-        <TextArea>{sections.find((s) => s.id === activeId)?.content}</TextArea>
+        <TextArea>
+          <motion.div key={activeId} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }}>
+            {sections.find((s) => s.id === activeId)?.content}
+          </motion.div>
+        </TextArea>
       </StyledAboutMe>
     </PageWrapper>
   );
